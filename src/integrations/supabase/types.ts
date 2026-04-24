@@ -14,7 +14,45 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      call_logs: {
+        Row: {
+          audio_path: string | null
+          confidence: number
+          created_at: string
+          decision: string
+          features: Json
+          filename: string | null
+          id: string
+          latency_ms: number
+          reasons: Json
+          source: string
+        }
+        Insert: {
+          audio_path?: string | null
+          confidence: number
+          created_at?: string
+          decision: string
+          features?: Json
+          filename?: string | null
+          id?: string
+          latency_ms: number
+          reasons?: Json
+          source?: string
+        }
+        Update: {
+          audio_path?: string | null
+          confidence?: number
+          created_at?: string
+          decision?: string
+          features?: Json
+          filename?: string | null
+          id?: string
+          latency_ms?: number
+          reasons?: Json
+          source?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
