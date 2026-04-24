@@ -1,1 +1,4 @@
 project_id = "fwwuyqvqhzvgnzctqssq"
+
+[functions.intercept-call]
+verify_jwt = false
