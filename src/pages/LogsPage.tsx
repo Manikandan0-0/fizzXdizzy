@@ -2,9 +2,10 @@ import { useEffect, useState } from "react";
 import { AppHeader } from "@/components/AppHeader";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { supabase } from "@/integrations/supabase/client";
 import { ShieldAlert, ShieldCheck, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
+
+const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
 type LogRow = {
   id: string;
@@ -23,12 +24,15 @@ export default function LogsPage() {
 
   async function load() {
     setLoading(true);
-    const { data, error } = await supabase
-      .from("call_logs")
-      .select("id,created_at,filename,decision,confidence,latency_ms,reasons,source")
-      .order("created_at", { ascending: false })
-      .limit(100);
-    if (!error && data) setLogs(data as LogRow[]);
+    try {
+      const resp = await fetch(`${API_BASE}/history?limit=100`);
+      if (resp.ok) {
+        const data = await resp.json();
+        setLogs(data.logs ?? []);
+      }
+    } catch (err) {
+      console.error("Failed to fetch history:", err);
+    }
     setLoading(false);
   }
 

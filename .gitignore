@@ -22,3 +22,28 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+venv/
+.venv/
+env/
+ML_model/venv/
+
+# ML model artifacts (generated — retrain to recreate)
+ML_model/__pycache__/
+ML_model/uploads/
+ML_model/*.pkl
+ML_model/out.txt
+
+# Backend generated files
+backend/__pycache__/
+backend/history.db
+backend/uploads/
+
+# Misc
+.env.local

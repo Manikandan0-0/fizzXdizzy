@@ -43,6 +43,8 @@ export default function DemoPage() {
       try {
         const v = await intercept({ file: scammerFile, filename: scammerFile.name, source: "demo", uploadToStorage: true });
         setVerdict(v);
+        // CRITICAL: stage is set SOLELY from v.decision (which comes from the backend)
+        console.log("[DemoPage] Setting stage from verdict.decision:", v.decision, "| confidence:", v.confidence);
         setStage(v.decision);
         if (v.decision === "BLOCK" && audioRef.current) audioRef.current.pause();
       } catch (err) {
