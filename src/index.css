@@ -41,6 +41,11 @@
     --warning: 38 100% 55%;
     --warning-foreground: 222 47% 5%;
 
+    --background-elevated: 0 0% 0%;
+    --accent-teal: 165 100% 50%;
+    --threat: 350 100% 62%;
+    --safe: 152 100% 50%;
+
     --border: 222 35% 15%;
     --input: 222 35% 15%;
     --ring: 186 100% 50%;
@@ -138,6 +143,31 @@
   .bg-gradient-surface {
     background-image: var(--gradient-surface);
   }
+  .bg-grid {
+    background-image: linear-gradient(hsl(189 100% 50% / 0.04) 1px, transparent 1px), linear-gradient(90deg, hsl(189 100% 50% / 0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  }
+  .glow-cyan { box-shadow: 0 0 40px hsl(189 100% 50% / 0.35), 0 0 80px hsl(189 100% 50% / 0.15); }
+  .glow-cyan-sm { box-shadow: 0 0 20px hsl(189 100% 50% / 0.4); }
+  .glow-threat { box-shadow: 0 0 30px hsl(350 100% 62% / 0.4), 0 0 60px hsl(350 100% 62% / 0.2); }
+  .text-glow-cyan { text-shadow: 0 0 20px hsl(189 100% 50% / 0.6); }
+  .text-glow-threat { text-shadow: 0 0 20px hsl(350 100% 62% / 0.6); }
+  .gradient-text {
+    background: linear-gradient(135deg, hsl(189 100% 50%), hsl(165 100% 50%));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .glass {
+    background: hsl(222 47% 5% / 0.65);
+    backdrop-filter: blur(14px) saturate(180%);
+    -webkit-backdrop-filter: blur(14px) saturate(180%);
+  }
+  .card-surface {
+    background: #000;
+    border: 1px solid hsl(var(--border));
+  }
 }
 
 @keyframes pulse-neon {
@@ -151,3 +181,38 @@
   50% { transform: scale(1.04); opacity: 0.85; }
 }
 .animate-ring { animation: ring 1.2s ease-in-out infinite; }
+
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+.reveal.in-view { opacity: 1; transform: translateY(0); }
+
+/* Waveform bars */
+.wave-bar {
+  display: inline-block;
+  width: 3px;
+  background: linear-gradient(180deg, hsl(var(--primary)), hsl(var(--accent-teal)));
+  border-radius: 2px;
+  animation: wave 1.2s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* Scrolling ticker */
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker 40s linear infinite;
+}
+
+/* Scanline shimmer for cards */
+.scan-line {
+  position: relative;
+  overflow: hidden;
+}
+.scan-line::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, hsl(189 100% 50% / 0.08), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.8s ease;
+  pointer-events: none;
+}
+.scan-line:hover::after { transform: translateX(100%); }

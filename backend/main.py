@@ -74,9 +74,12 @@ import subprocess
 async def lifespan(app: FastAPI):
     _init_db()
     # Check if ffmpeg is available
-    result = subprocess.run(["ffmpeg", "-version"], capture_output=True)
-    if result.returncode != 0:
-        raise RuntimeError("ffmpeg not found — install it before starting the server")
+    try:
+        result = subprocess.run(["ffmpeg", "-version"], capture_output=True)
+        if result.returncode != 0:
+            print("Warning: ffmpeg not found — mic recording conversions may fail.")
+    except FileNotFoundError:
+        print("Warning: ffmpeg not found — mic recording conversions may fail.")
     yield
 
 

@@ -8,6 +8,7 @@ import DemoPage from "./pages/DemoPage.tsx";
 import LogsPage from "./pages/LogsPage.tsx";
 import ApiGuidePage from "./pages/ApiGuidePage.tsx";
 import NotFound from "./pages/NotFound.tsx";
+import LandingPage from "./pages/LandingPage.tsx";
 
 const queryClient = new QueryClient();
 
@@ -18,7 +19,8 @@ const App = () => (
       <Sonner />
       <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <Routes>
-          <Route path="/" element={<FirewallPage />} />
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/app" element={<FirewallPage />} />
           <Route path="/demo" element={<DemoPage />} />
           <Route path="/logs" element={<LogsPage />} />
           <Route path="/api-guide" element={<ApiGuidePage />} />

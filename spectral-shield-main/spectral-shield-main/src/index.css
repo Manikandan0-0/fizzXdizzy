@@ -1,0 +1,186 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Spectral Integrity dark cybersecurity palette */
+    --background: 0 0% 0%;               /* pure black */
+    --background-elevated: 0 0% 0%;      /* pure black */
+    --foreground: 210 30% 92%;
+
+    --card: 215 30% 8%;
+    --card-foreground: 210 30% 92%;
+
+    --popover: 215 30% 8%;
+    --popover-foreground: 210 30% 92%;
+
+    --primary: 189 100% 50%;             /* #00d4ff cyan */
+    --primary-foreground: 222 47% 5%;
+    --primary-glow: 189 100% 60%;
+
+    --accent-teal: 165 100% 50%;         /* #00ffcc */
+    --threat: 350 100% 62%;              /* #ff3b5c */
+    --safe: 152 100% 50%;                /* #00ff88 */
+
+    --secondary: 217 25% 14%;
+    --secondary-foreground: 210 30% 92%;
+
+    --muted: 217 25% 12%;
+    --muted-foreground: 215 16% 60%;
+
+    --accent: 189 100% 50%;
+    --accent-foreground: 222 47% 5%;
+
+    --destructive: 350 100% 62%;
+    --destructive-foreground: 210 30% 98%;
+
+    --border: 217 25% 14%;
+    --input: 217 25% 14%;
+    --ring: 189 100% 50%;
+
+    --radius: 0.625rem;
+
+    /* Gradients (kept for text/waveform accents only; backgrounds are flat black) */
+    --gradient-hero: none;
+    --gradient-cyan: linear-gradient(135deg, hsl(189 100% 50%), hsl(165 100% 50%));
+    --gradient-threat: linear-gradient(135deg, hsl(350 100% 62%), hsl(330 100% 55%));
+    --gradient-card: none;
+    --gradient-grid: linear-gradient(hsl(189 100% 50% / 0.04) 1px, transparent 1px), linear-gradient(90deg, hsl(189 100% 50% / 0.04) 1px, transparent 1px);
+
+    /* Shadows / glows */
+    --glow-cyan: 0 0 40px hsl(189 100% 50% / 0.35), 0 0 80px hsl(189 100% 50% / 0.15);
+    --glow-cyan-sm: 0 0 20px hsl(189 100% 50% / 0.4);
+    --glow-threat: 0 0 30px hsl(350 100% 62% / 0.4), 0 0 60px hsl(350 100% 62% / 0.2);
+    --glow-safe: 0 0 30px hsl(152 100% 50% / 0.4);
+    --shadow-elevated: 0 20px 60px -10px hsl(222 47% 2% / 0.7);
+
+    --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: #000;
+  }
+  ::selection { background: hsl(var(--primary) / 0.3); color: hsl(var(--foreground)); }
+  .font-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+  .font-display { font-family: 'Space Grotesk', system-ui, sans-serif; letter-spacing: -0.02em; }
+}
+
+@layer utilities {
+  .bg-grid {
+    background-image: var(--gradient-grid);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  }
+  .glow-cyan { box-shadow: var(--glow-cyan); }
+  .glow-cyan-sm { box-shadow: var(--glow-cyan-sm); }
+  .glow-threat { box-shadow: var(--glow-threat); }
+  .text-glow-cyan { text-shadow: 0 0 20px hsl(189 100% 50% / 0.6); }
+  .text-glow-threat { text-shadow: 0 0 20px hsl(350 100% 62% / 0.6); }
+  .gradient-text {
+    background: var(--gradient-cyan);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .glass {
+    background: hsl(222 47% 5% / 0.65);
+    backdrop-filter: blur(14px) saturate(180%);
+    -webkit-backdrop-filter: blur(14px) saturate(180%);
+  }
+  .card-surface {
+    background: #000;
+    border: 1px solid hsl(var(--border));
+  }
+}
+
+/* ============== Animations ============== */
+@keyframes fade-up {
+  0% { opacity: 0; transform: translateY(24px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  0% { opacity: 0; } 100% { opacity: 1; }
+}
+@keyframes scan {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px hsl(189 100% 50% / 0.4), 0 0 40px hsl(189 100% 50% / 0.2); }
+  50% { box-shadow: 0 0 30px hsl(189 100% 50% / 0.7), 0 0 60px hsl(189 100% 50% / 0.4); }
+}
+@keyframes pulse-threat {
+  0%, 100% { box-shadow: 0 0 20px hsl(350 100% 62% / 0.4); }
+  50% { box-shadow: 0 0 40px hsl(350 100% 62% / 0.8); }
+}
+@keyframes wave {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes radar-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; } 50% { opacity: 0.2; }
+}
+@keyframes flow-arrow {
+  0% { transform: translateX(-10px); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateX(10px); opacity: 0; }
+}
+
+.animate-fade-up { animation: fade-up 0.8s var(--transition-smooth) both; }
+.animate-fade-in { animation: fade-in 0.6s ease-out both; }
+.animate-pulse-glow { animation: pulse-glow 2.5s ease-in-out infinite; }
+.animate-pulse-threat { animation: pulse-threat 1.8s ease-in-out infinite; }
+.animate-radar { animation: radar-spin 4s linear infinite; }
+.animate-blink { animation: blink 1.5s ease-in-out infinite; }
+
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s var(--transition-smooth), transform 0.8s var(--transition-smooth); }
+.reveal.in-view { opacity: 1; transform: translateY(0); }
+
+/* Waveform bars */
+.wave-bar {
+  display: inline-block;
+  width: 3px;
+  background: linear-gradient(180deg, hsl(var(--primary)), hsl(var(--accent-teal)));
+  border-radius: 2px;
+  animation: wave 1.2s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* Scrolling ticker */
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker 40s linear infinite;
+}
+
+/* Scanline shimmer for cards */
+.scan-line {
+  position: relative;
+  overflow: hidden;
+}
+.scan-line::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, hsl(189 100% 50% / 0.08), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.8s ease;
+  pointer-events: none;
+}
+.scan-line:hover::after { transform: translateX(100%); }
